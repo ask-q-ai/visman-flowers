@@ -1,0 +1,203 @@
+viewport:
+  width: 960
+  height: 640
+  fit: contain
+  align: center
+
+initial_vm_state:
+  time:
+    seconds: 0
+
+camera:
+  position:
+    x: 0
+    y: 5
+    z: 12
+  target:
+    x: 0
+    y: 1
+    z: 0
+
+lights:
+  - type: ambient
+    intensity: 0.75
+    color: 16777215
+  - type: directional
+    position:
+      x: 8
+      y: 12
+      z: 6
+    intensity: 1.1
+    color: 16777215
+
+objects:
+  - id: ground
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: -0.25
+      z: 0
+    size:
+      width: 28
+      height: 0.5
+      depth: 16
+    material:
+      color: "#4A7C3F"
+      roughness: 0.95
+      metalness: 0.0
+
+  - id: rose-1
+    from:
+      path: ../components/flowers.yaml
+      name: rose
+    position:
+      x: -4.0
+      y: 0
+      z: -1.5
+    bindings:
+      petalColor: "#CC2244"
+      bloomState: "full"
+      stemHeight: 1.2
+
+  - id: rose-2
+    from:
+      path: ../components/flowers.yaml
+      name: rose
+    position:
+      x: -3.2
+      y: 0
+      z: 0.8
+    bindings:
+      petalColor: "#DD3355"
+      bloomState: "half"
+      stemHeight: 1.0
+
+  - id: sunflower-1
+    from:
+      path: ../components/flowers.yaml
+      name: sunflower
+    position:
+      x: -0.5
+      y: 0
+      z: -2.0
+    bindings:
+      faceColor: "#F5C518"
+      centreColor: "#3A1E0A"
+      stemHeight: 2.0
+      headTilt: 0.1
+
+  - id: sunflower-2
+    from:
+      path: ../components/flowers.yaml
+      name: sunflower
+    position:
+      x: 0.8
+      y: 0
+      z: 1.2
+    bindings:
+      faceColor: "#EDB820"
+      centreColor: "#2A1206"
+      stemHeight: 1.8
+      headTilt: -0.08
+
+  - id: tulip-1
+    from:
+      path: ../components/flowers.yaml
+      name: tulip
+    position:
+      x: 3.0
+      y: 0
+      z: -1.0
+    bindings:
+      petalColor: "#FF6688"
+      openAmount: 0.7
+      stemHeight: 1.4
+
+  - id: tulip-2
+    from:
+      path: ../components/flowers.yaml
+      name: tulip
+    position:
+      x: 4.0
+      y: 0
+      z: 0.5
+    bindings:
+      petalColor: "#FF88AA"
+      openAmount: 0.4
+      stemHeight: 1.2
+
+  - id: lily-1
+    from:
+      path: ../components/flowers.yaml
+      name: lily
+    position:
+      x: -1.5
+      y: 0
+      z: 2.0
+    bindings:
+      petalColor: "#FFFFFF"
+      stamensVisible: true
+      stemHeight: 1.3
+
+  - id: lily-2
+    from:
+      path: ../components/flowers.yaml
+      name: lily
+    position:
+      x: 1.8
+      y: 0
+      z: -0.5
+    bindings:
+      petalColor: "#FFE4E8"
+      stamensVisible: true
+      stemHeight: 1.5
+
+  - id: sway-driver
+    context: canvas
+    type: rectangle
+    render: false
+    position:
+      x: -9999
+      y: -9999
+    size:
+      width: 1
+      height: 1
+    callbacks:
+      onInterval:
+        seconds: 0.05
+        action: tickTime
+    actions:
+      tickTime:
+        stateMutations:
+          - path: "vm.time.seconds"
+            operation: add
+            value: 0.05
+
+  - id: title-panel
+    context: canvas
+    type: rectangle
+    position:
+      x: 24
+      y: 24
+    size:
+      width: 200
+      height: 48
+    style:
+      fillStyle: "rgba(10, 25, 10, 0.82)"
+      strokeStyle: "#3A6A2A"
+      lineWidth: 2
+
+  - id: title-text
+    context: canvas
+    type: text
+    position:
+      x: 124
+      y: 54
+    anchor: center
+    properties:
+      text: "Flower Garden"
+    style:
+      fillStyle: "#D4F0C0"
+      fontSize: 16
+      fontWeight: "bold"

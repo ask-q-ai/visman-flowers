@@ -1,0 +1,704 @@
+components:
+  rose:
+    context: threejs
+    type: group
+    children:
+      - id: rose-stem
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: "{{ (stemHeight ?? 1.2) * 0.5 }}"
+          z: 0
+        size:
+          radiusTop: 0.04
+          radiusBottom: 0.06
+          height: "{{ stemHeight ?? 1.2 }}"
+        material:
+          color: "#3A7A2A"
+          roughness: 0.8
+          metalness: 0.0
+      - id: rose-leaf-0
+        context: threejs
+        type: box
+        position:
+          x: 0.18
+          y: "{{ (stemHeight ?? 1.2) * 0.35 }}"
+          z: 0
+        size:
+          width: 0.28
+          height: 0.06
+          depth: 0.14
+        rotation:
+          x: 0
+          y: 0
+          z: -0.5
+        material:
+          color: "#2D6A1E"
+          roughness: 0.85
+          metalness: 0.0
+      - id: rose-leaf-1
+        context: threejs
+        type: box
+        position:
+          x: -0.18
+          y: "{{ (stemHeight ?? 1.2) * 0.55 }}"
+          z: 0
+        size:
+          width: 0.28
+          height: 0.06
+          depth: 0.14
+        rotation:
+          x: 0
+          y: 0
+          z: 0.5
+        material:
+          color: "#2D6A1E"
+          roughness: 0.85
+          metalness: 0.0
+      - id: rose-petal-0
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ ((bloomState ?? 'full') == 'bud' ? 0.08 : (bloomState ?? 'full') == 'half' ? 0.16 : 0.26) }}"
+          y: "{{ (stemHeight ?? 1.2) + 0.1 }}"
+          z: 0
+        size:
+          radius: 0.12
+        scale:
+          x: 1.0
+          y: 0.5
+          z: 1.4
+        material:
+          color: "{{ petalColor ?? '#CC2244' }}"
+          roughness: 0.6
+          metalness: 0.0
+      - id: rose-petal-1
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ ((bloomState ?? 'full') == 'bud' ? 0.05 : (bloomState ?? 'full') == 'half' ? 0.11 : 0.18) }}"
+          y: "{{ (stemHeight ?? 1.2) + 0.1 }}"
+          z: "{{ ((bloomState ?? 'full') == 'bud' ? 0.08 : (bloomState ?? 'full') == 'half' ? 0.16 : 0.26) }}"
+        size:
+          radius: 0.12
+        scale:
+          x: 1.0
+          y: 0.5
+          z: 1.4
+        rotation:
+          x: 0
+          y: 1.257
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#CC2244' }}"
+          roughness: 0.6
+          metalness: 0.0
+      - id: rose-petal-2
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ -((bloomState ?? 'full') == 'bud' ? 0.05 : (bloomState ?? 'full') == 'half' ? 0.11 : 0.18) }}"
+          y: "{{ (stemHeight ?? 1.2) + 0.1 }}"
+          z: "{{ ((bloomState ?? 'full') == 'bud' ? 0.08 : (bloomState ?? 'full') == 'half' ? 0.16 : 0.26) }}"
+        size:
+          radius: 0.12
+        scale:
+          x: 1.0
+          y: 0.5
+          z: 1.4
+        rotation:
+          x: 0
+          y: 2.513
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#CC2244' }}"
+          roughness: 0.6
+          metalness: 0.0
+      - id: rose-petal-3
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ -((bloomState ?? 'full') == 'bud' ? 0.08 : (bloomState ?? 'full') == 'half' ? 0.16 : 0.26) }}"
+          y: "{{ (stemHeight ?? 1.2) + 0.1 }}"
+          z: 0
+        size:
+          radius: 0.12
+        scale:
+          x: 1.0
+          y: 0.5
+          z: 1.4
+        rotation:
+          x: 0
+          y: 3.141
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#CC2244' }}"
+          roughness: 0.6
+          metalness: 0.0
+      - id: rose-petal-4
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ -((bloomState ?? 'full') == 'bud' ? 0.05 : (bloomState ?? 'full') == 'half' ? 0.11 : 0.18) }}"
+          y: "{{ (stemHeight ?? 1.2) + 0.1 }}"
+          z: "{{ -((bloomState ?? 'full') == 'bud' ? 0.08 : (bloomState ?? 'full') == 'half' ? 0.16 : 0.26) }}"
+        size:
+          radius: 0.12
+        scale:
+          x: 1.0
+          y: 0.5
+          z: 1.4
+        rotation:
+          x: 0
+          y: 4.398
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#CC2244' }}"
+          roughness: 0.6
+          metalness: 0.0
+      - id: rose-petal-5
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ ((bloomState ?? 'full') == 'bud' ? 0.05 : (bloomState ?? 'full') == 'half' ? 0.11 : 0.18) }}"
+          y: "{{ (stemHeight ?? 1.2) + 0.1 }}"
+          z: "{{ -((bloomState ?? 'full') == 'bud' ? 0.08 : (bloomState ?? 'full') == 'half' ? 0.16 : 0.26) }}"
+        size:
+          radius: 0.12
+        scale:
+          x: 1.0
+          y: 0.5
+          z: 1.4
+        rotation:
+          x: 0
+          y: 5.655
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#CC2244' }}"
+          roughness: 0.6
+          metalness: 0.0
+
+  sunflower:
+    context: threejs
+    type: group
+    children:
+      - id: sunflower-stem
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: "{{ (stemHeight ?? 2.0) * 0.5 }}"
+          z: 0
+        size:
+          radiusTop: 0.06
+          radiusBottom: 0.09
+          height: "{{ stemHeight ?? 2.0 }}"
+        material:
+          color: "#3A7A2A"
+          roughness: 0.8
+          metalness: 0.0
+      - id: sunflower-head
+        context: threejs
+        type: group
+        position:
+          x: 0
+          y: "{{ stemHeight ?? 2.0 }}"
+          z: 0
+        rotation:
+          x: "{{ headTilt ?? 0 }}"
+          y: 0
+          z: 0
+        children:
+          - id: sunflower-face
+            context: threejs
+            type: cylinder
+            position:
+              x: 0
+              y: 0
+              z: 0
+            size:
+              radiusTop: 0.55
+              radiusBottom: 0.55
+              height: 0.1
+            material:
+              color: "{{ faceColor ?? '#F5C518' }}"
+              roughness: 0.7
+              metalness: 0.0
+          - id: sunflower-centre
+            context: threejs
+            type: cylinder
+            position:
+              x: 0
+              y: 0.06
+              z: 0
+            size:
+              radiusTop: 0.22
+              radiusBottom: 0.22
+              height: 0.08
+            material:
+              color: "{{ centreColor ?? '#3A1E0A' }}"
+              roughness: 0.9
+              metalness: 0.0
+          - id: sunflower-seed-0
+            context: threejs
+            type: cylinder
+            position:
+              x: 0.1
+              y: 0.11
+              z: 0.06
+            size:
+              radiusTop: 0.025
+              radiusBottom: 0.025
+              height: 0.04
+            material:
+              color: "#2A1206"
+              roughness: 1.0
+              metalness: 0.0
+          - id: sunflower-seed-1
+            context: threejs
+            type: cylinder
+            position:
+              x: -0.08
+              y: 0.11
+              z: 0.1
+            size:
+              radiusTop: 0.025
+              radiusBottom: 0.025
+              height: 0.04
+            material:
+              color: "#2A1206"
+              roughness: 1.0
+              metalness: 0.0
+          - id: sunflower-seed-2
+            context: threejs
+            type: cylinder
+            position:
+              x: -0.12
+              y: 0.11
+              z: -0.04
+            size:
+              radiusTop: 0.025
+              radiusBottom: 0.025
+              height: 0.04
+            material:
+              color: "#2A1206"
+              roughness: 1.0
+              metalness: 0.0
+          - id: sunflower-seed-3
+            context: threejs
+            type: cylinder
+            position:
+              x: 0.04
+              y: 0.11
+              z: -0.12
+            size:
+              radiusTop: 0.025
+              radiusBottom: 0.025
+              height: 0.04
+            material:
+              color: "#2A1206"
+              roughness: 1.0
+              metalness: 0.0
+
+  tulip:
+    context: threejs
+    type: group
+    children:
+      - id: tulip-stem
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: "{{ (stemHeight ?? 1.4) * 0.5 }}"
+          z: 0
+        size:
+          radiusTop: 0.04
+          radiusBottom: 0.055
+          height: "{{ stemHeight ?? 1.4 }}"
+        material:
+          color: "#3A7A2A"
+          roughness: 0.8
+          metalness: 0.0
+      - id: tulip-leaf-0
+        context: threejs
+        type: box
+        position:
+          x: 0.22
+          y: "{{ (stemHeight ?? 1.4) * 0.4 }}"
+          z: 0.05
+        size:
+          width: 0.32
+          height: 0.05
+          depth: 0.12
+        rotation:
+          x: 0.15
+          y: 0.3
+          z: -0.45
+        material:
+          color: "#2D6A1E"
+          roughness: 0.85
+          metalness: 0.0
+      - id: tulip-leaf-1
+        context: threejs
+        type: box
+        position:
+          x: -0.22
+          y: "{{ (stemHeight ?? 1.4) * 0.6 }}"
+          z: -0.05
+        size:
+          width: 0.32
+          height: 0.05
+          depth: 0.12
+        rotation:
+          x: -0.15
+          y: -0.3
+          z: 0.45
+        material:
+          color: "#2D6A1E"
+          roughness: 0.85
+          metalness: 0.0
+      - id: tulip-petal-0
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ (openAmount ?? 0.5) * 0.28 }}"
+          y: "{{ (stemHeight ?? 1.4) + 0.22 }}"
+          z: 0
+        size:
+          radius: 0.18
+        scale:
+          x: 0.7
+          y: 1.3
+          z: 0.7
+        rotation:
+          x: 0
+          y: 0
+          z: "{{ -0.2 - (openAmount ?? 0.5) * 0.6 }}"
+        material:
+          color: "{{ petalColor ?? '#FF6688' }}"
+          roughness: 0.55
+          metalness: 0.0
+      - id: tulip-petal-1
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ (openAmount ?? 0.5) * 0.14 }}"
+          y: "{{ (stemHeight ?? 1.4) + 0.22 }}"
+          z: "{{ (openAmount ?? 0.5) * 0.24 }}"
+        size:
+          radius: 0.18
+        scale:
+          x: 0.7
+          y: 1.3
+          z: 0.7
+        rotation:
+          x: "{{ 0.2 + (openAmount ?? 0.5) * 0.6 }}"
+          y: 1.047
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#FF6688' }}"
+          roughness: 0.55
+          metalness: 0.0
+      - id: tulip-petal-2
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ -(openAmount ?? 0.5) * 0.14 }}"
+          y: "{{ (stemHeight ?? 1.4) + 0.22 }}"
+          z: "{{ (openAmount ?? 0.5) * 0.24 }}"
+        size:
+          radius: 0.18
+        scale:
+          x: 0.7
+          y: 1.3
+          z: 0.7
+        rotation:
+          x: "{{ 0.2 + (openAmount ?? 0.5) * 0.6 }}"
+          y: 2.094
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#FF6688' }}"
+          roughness: 0.55
+          metalness: 0.0
+      - id: tulip-petal-3
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ -(openAmount ?? 0.5) * 0.28 }}"
+          y: "{{ (stemHeight ?? 1.4) + 0.22 }}"
+          z: 0
+        size:
+          radius: 0.18
+        scale:
+          x: 0.7
+          y: 1.3
+          z: 0.7
+        rotation:
+          x: 0
+          y: 3.141
+          z: "{{ 0.2 + (openAmount ?? 0.5) * 0.6 }}"
+        material:
+          color: "{{ petalColor ?? '#FF6688' }}"
+          roughness: 0.55
+          metalness: 0.0
+      - id: tulip-petal-4
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ -(openAmount ?? 0.5) * 0.14 }}"
+          y: "{{ (stemHeight ?? 1.4) + 0.22 }}"
+          z: "{{ -(openAmount ?? 0.5) * 0.24 }}"
+        size:
+          radius: 0.18
+        scale:
+          x: 0.7
+          y: 1.3
+          z: 0.7
+        rotation:
+          x: "{{ -(0.2 + (openAmount ?? 0.5) * 0.6) }}"
+          y: 4.188
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#FF6688' }}"
+          roughness: 0.55
+          metalness: 0.0
+      - id: tulip-petal-5
+        context: threejs
+        type: sphere
+        position:
+          x: "{{ (openAmount ?? 0.5) * 0.14 }}"
+          y: "{{ (stemHeight ?? 1.4) + 0.22 }}"
+          z: "{{ -(openAmount ?? 0.5) * 0.24 }}"
+        size:
+          radius: 0.18
+        scale:
+          x: 0.7
+          y: 1.3
+          z: 0.7
+        rotation:
+          x: "{{ -(0.2 + (openAmount ?? 0.5) * 0.6) }}"
+          y: 5.235
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#FF6688' }}"
+          roughness: 0.55
+          metalness: 0.0
+
+  lily:
+    context: threejs
+    type: group
+    children:
+      - id: lily-stem
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: "{{ (stemHeight ?? 1.3) * 0.5 }}"
+          z: 0
+        size:
+          radiusTop: 0.04
+          radiusBottom: 0.06
+          height: "{{ stemHeight ?? 1.3 }}"
+        material:
+          color: "#3A7A2A"
+          roughness: 0.8
+          metalness: 0.0
+      - id: lily-back-petal-0
+        context: threejs
+        type: box
+        position:
+          x: 0.35
+          y: "{{ (stemHeight ?? 1.3) + 0.18 }}"
+          z: 0
+        size:
+          width: 0.5
+          height: 0.05
+          depth: 0.22
+        rotation:
+          x: 0
+          y: 0
+          z: -0.55
+        material:
+          color: "{{ petalColor ?? '#FFFFFF' }}"
+          roughness: 0.5
+          metalness: 0.0
+      - id: lily-back-petal-1
+        context: threejs
+        type: box
+        position:
+          x: -0.18
+          y: "{{ (stemHeight ?? 1.3) + 0.18 }}"
+          z: 0.31
+        size:
+          width: 0.5
+          height: 0.05
+          depth: 0.22
+        rotation:
+          x: 0.55
+          y: 2.094
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#FFFFFF' }}"
+          roughness: 0.5
+          metalness: 0.0
+      - id: lily-back-petal-2
+        context: threejs
+        type: box
+        position:
+          x: -0.18
+          y: "{{ (stemHeight ?? 1.3) + 0.18 }}"
+          z: -0.31
+        size:
+          width: 0.5
+          height: 0.05
+          depth: 0.22
+        rotation:
+          x: -0.55
+          y: 4.188
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#FFFFFF' }}"
+          roughness: 0.5
+          metalness: 0.0
+      - id: lily-inner-petal-0
+        context: threejs
+        type: box
+        position:
+          x: -0.28
+          y: "{{ (stemHeight ?? 1.3) + 0.22 }}"
+          z: 0
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 0.16
+        rotation:
+          x: 0
+          y: 0
+          z: 0.5
+        material:
+          color: "{{ petalColor ?? '#FFFFFF' }}"
+          roughness: 0.5
+          metalness: 0.0
+      - id: lily-inner-petal-1
+        context: threejs
+        type: box
+        position:
+          x: 0.14
+          y: "{{ (stemHeight ?? 1.3) + 0.22 }}"
+          z: 0.24
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 0.16
+        rotation:
+          x: -0.5
+          y: 1.047
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#FFFFFF' }}"
+          roughness: 0.5
+          metalness: 0.0
+      - id: lily-inner-petal-2
+        context: threejs
+        type: box
+        position:
+          x: 0.14
+          y: "{{ (stemHeight ?? 1.3) + 0.22 }}"
+          z: -0.24
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 0.16
+        rotation:
+          x: 0.5
+          y: 5.235
+          z: 0
+        material:
+          color: "{{ petalColor ?? '#FFFFFF' }}"
+          roughness: 0.5
+          metalness: 0.0
+      - id: lily-stamen-0
+        context: threejs
+        type: cylinder
+        position:
+          x: 0.1
+          y: "{{ (stemHeight ?? 1.3) + 0.32 }}"
+          z: 0
+        size:
+          radiusTop: 0.012
+          radiusBottom: 0.012
+          height: "{{ (stamensVisible ?? true) ? 0.22 : 0.0 }}"
+        material:
+          color: "#D4A820"
+          roughness: 0.6
+          metalness: 0.1
+      - id: lily-stamen-0-tip
+        context: threejs
+        type: sphere
+        position:
+          x: 0.1
+          y: "{{ (stemHeight ?? 1.3) + 0.44 }}"
+          z: 0
+        size:
+          radius: "{{ (stamensVisible ?? true) ? 0.025 : 0.0 }}"
+        material:
+          color: "#B8860B"
+          roughness: 0.5
+          metalness: 0.1
+      - id: lily-stamen-1
+        context: threejs
+        type: cylinder
+        position:
+          x: -0.05
+          y: "{{ (stemHeight ?? 1.3) + 0.32 }}"
+          z: 0.09
+        size:
+          radiusTop: 0.012
+          radiusBottom: 0.012
+          height: "{{ (stamensVisible ?? true) ? 0.22 : 0.0 }}"
+        material:
+          color: "#D4A820"
+          roughness: 0.6
+          metalness: 0.1
+      - id: lily-stamen-1-tip
+        context: threejs
+        type: sphere
+        position:
+          x: -0.05
+          y: "{{ (stemHeight ?? 1.3) + 0.44 }}"
+          z: 0.09
+        size:
+          radius: "{{ (stamensVisible ?? true) ? 0.025 : 0.0 }}"
+        material:
+          color: "#B8860B"
+          roughness: 0.5
+          metalness: 0.1
+      - id: lily-stamen-2
+        context: threejs
+        type: cylinder
+        position:
+          x: -0.05
+          y: "{{ (stemHeight ?? 1.3) + 0.32 }}"
+          z: -0.09
+        size:
+          radiusTop: 0.012
+          radiusBottom: 0.012
+          height: "{{ (stamensVisible ?? true) ? 0.22 : 0.0 }}"
+        material:
+          color: "#D4A820"
+          roughness: 0.6
+          metalness: 0.1
+      - id: lily-stamen-2-tip
+        context: threejs
+        type: sphere
+        position:
+          x: -0.05
+          y: "{{ (stemHeight ?? 1.3) + 0.44 }}"
+          z: -0.09
+        size:
+          radius: "{{ (stamensVisible ?? true) ? 0.025 : 0.0 }}"
+        material:
+          color: "#B8860B"
+          roughness: 0.5
+          metalness: 0.1

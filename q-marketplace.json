@@ -1,0 +1,13 @@
+{
+  "version": "2", "kind": "visman", "id": "visman-flowers",
+  "name": "VisMan Flowers",
+  "description": "Reusable 3D flower components — rose, sunflower, tulip, and lily.",
+  "category": "visman-components", "author": "ask-q-ai",
+  "tags": ["visman", "threejs", "components", "flora", "flowers"],
+  "entry": { "path": "components/flowers.yaml", "type": "visman-components" },
+  "sources": [
+    { "path": "components/flowers.yaml", "type": "visman-components" },
+    { "path": "scenes/flower-garden-demo.yaml", "type": "visman-scene" },
+    { "path": "scenes/single-flower-study-demo.yaml", "type": "visman-scene" }
+  ]
+}

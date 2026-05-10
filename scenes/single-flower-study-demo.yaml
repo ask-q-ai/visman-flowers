@@ -1,0 +1,292 @@
+viewport:
+  width: 960
+  height: 640
+  fit: contain
+  align: center
+
+initial_vm_state:
+  flower:
+    openAmount: 0.5
+    petalColor: "#FF6688"
+
+camera:
+  position:
+    x: 0
+    y: 3
+    z: 6
+  target:
+    x: 0
+    y: 1.5
+    z: 0
+
+lights:
+  - type: ambient
+    intensity: 0.9
+    color: 16777215
+  - type: directional
+    position:
+      x: 6
+      y: 10
+      z: 5
+    intensity: 1.0
+    color: 16777215
+
+objects:
+  - id: ground
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: -0.25
+      z: 0
+    size:
+      width: 16
+      height: 0.5
+      depth: 10
+    material:
+      color: "#F0EEE8"
+      roughness: 0.9
+      metalness: 0.0
+
+  - id: tulip-study
+    from:
+      path: ../components/flowers.yaml
+      name: tulip
+    position:
+      x: 0
+      y: 0
+      z: 0
+    bindings:
+      petalColor: "{{ @vm.flower.petalColor ?? '#FF6688' }}"
+      openAmount: "{{ @vm.flower.openAmount ?? 0.5 }}"
+      stemHeight: 1.4
+
+  - id: control-panel
+    context: canvas
+    type: rectangle
+    position:
+      x: 24
+      y: 24
+    size:
+      width: 220
+      height: 220
+    style:
+      fillStyle: "rgba(12, 8, 16, 0.88)"
+      strokeStyle: "#6644AA"
+      lineWidth: 2
+
+  - id: panel-title
+    context: canvas
+    type: text
+    position:
+      x: 134
+      y: 50
+    anchor: center
+    properties:
+      text: "Tulip Study"
+    style:
+      fillStyle: "#EEE0FF"
+      fontSize: 15
+      fontWeight: "bold"
+
+  - id: bloom-label
+    context: canvas
+    type: text
+    position:
+      x: 134
+      y: 74
+    anchor: center
+    properties:
+      text: "{{ (@vm.flower.openAmount ?? 0.5) < 0.3 ? 'CLOSED' : (@vm.flower.openAmount ?? 0.5) > 0.7 ? 'OPEN' : 'HALF OPEN' }}"
+    style:
+      fillStyle: "{{ (@vm.flower.openAmount ?? 0.5) > 0.7 ? '#88FFAA' : '#FFCC88' }}"
+      fontSize: 12
+      fontWeight: "bold"
+
+  - id: open-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 27
+      y: 84
+    size:
+      width: 98
+      height: 28
+    style:
+      fillStyle: "#1A6A3A"
+      strokeStyle: "rgba(255,255,255,0.2)"
+      lineWidth: 1
+    callbacks:
+      onClick: openFlower
+    actions:
+      openFlower:
+        stateMutations:
+          - path: "vm.flower.openAmount"
+            operation: set
+            value: 1.0
+
+  - id: open-btn-label
+    context: canvas
+    type: text
+    position:
+      x: 76
+      y: 102
+    anchor: center
+    properties:
+      text: "OPEN"
+    style:
+      fillStyle: "#FFFFFF"
+      fontSize: 11
+      fontWeight: "bold"
+
+  - id: closed-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 143
+      y: 84
+    size:
+      width: 98
+      height: 28
+    style:
+      fillStyle: "#6A1A2A"
+      strokeStyle: "rgba(255,255,255,0.2)"
+      lineWidth: 1
+    callbacks:
+      onClick: closeFlower
+    actions:
+      closeFlower:
+        stateMutations:
+          - path: "vm.flower.openAmount"
+            operation: set
+            value: 0.0
+
+  - id: closed-btn-label
+    context: canvas
+    type: text
+    position:
+      x: 192
+      y: 102
+    anchor: center
+    properties:
+      text: "CLOSED"
+    style:
+      fillStyle: "#FFFFFF"
+      fontSize: 11
+      fontWeight: "bold"
+
+  - id: color-label
+    context: canvas
+    type: text
+    position:
+      x: 134
+      y: 130
+    anchor: center
+    properties:
+      text: "Colour"
+    style:
+      fillStyle: "#CCBBEE"
+      fontSize: 11
+      fontWeight: "bold"
+
+  - id: color-pink-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 27
+      y: 140
+    size:
+      width: 44
+      height: 28
+    style:
+      fillStyle: "#FF6688"
+      strokeStyle: "rgba(255,255,255,0.3)"
+      lineWidth: 1
+    callbacks:
+      onClick: setPink
+    actions:
+      setPink:
+        stateMutations:
+          - path: "vm.flower.petalColor"
+            operation: set
+            value: "#FF6688"
+
+  - id: color-white-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 79
+      y: 140
+    size:
+      width: 44
+      height: 28
+    style:
+      fillStyle: "#F8F8F8"
+      strokeStyle: "rgba(100,100,100,0.4)"
+      lineWidth: 1
+    callbacks:
+      onClick: setWhite
+    actions:
+      setWhite:
+        stateMutations:
+          - path: "vm.flower.petalColor"
+            operation: set
+            value: "#FFFFFF"
+
+  - id: color-purple-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 131
+      y: 140
+    size:
+      width: 44
+      height: 28
+    style:
+      fillStyle: "#AA44CC"
+      strokeStyle: "rgba(255,255,255,0.3)"
+      lineWidth: 1
+    callbacks:
+      onClick: setPurple
+    actions:
+      setPurple:
+        stateMutations:
+          - path: "vm.flower.petalColor"
+            operation: set
+            value: "#AA44CC"
+
+  - id: color-yellow-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 183
+      y: 140
+    size:
+      width: 44
+      height: 28
+    style:
+      fillStyle: "#FFDD44"
+      strokeStyle: "rgba(100,100,0,0.4)"
+      lineWidth: 1
+    callbacks:
+      onClick: setYellow
+    actions:
+      setYellow:
+        stateMutations:
+          - path: "vm.flower.petalColor"
+            operation: set
+            value: "#FFDD44"
+
+  - id: current-color-label
+    context: canvas
+    type: text
+    position:
+      x: 134
+      y: 196
+    anchor: center
+    properties:
+      text: "{{ 'Color: ' + (@vm.flower.petalColor ?? '#FF6688') }}"
+    style:
+      fillStyle: "{{ @vm.flower.petalColor ?? '#FF6688' }}"
+      fontSize: 11
+      fontWeight: "bold"
